@@ -25,6 +25,8 @@ const EmotionList  = [
 ]
 
 const Editor = ()=>{
+    const emotionId = 1;
+
     return(
         <div className="Editor">
             <section className="data_section">
@@ -33,12 +35,12 @@ const Editor = ()=>{
             </section>
             <section className="emotion_section">
                 <h4>오늘의 감정</h4>
-                <div>
-                    <EmotionItem emotionId={1} emotionName={"완전 좋음"} />
-                    <EmotionItem emotionId={2} emotionName={"좋음"}/>
-                    <EmotionItem emotionId={2} emotionName={"좋음"}/>
-                    <EmotionItem emotionId={2} emotionName={"좋음"}/>
-                    <EmotionItem emotionId={2} emotionName={"좋음"}/>
+                <div className="emotion_list_wrapper">
+                    {EmotionList.map((item)=>(
+                        <EmotionItem 
+                          key={item.emotionId} 
+                          {...item}
+                        isSelected={item.emotionId === emotionId} />))}
                 </div>
             </section>
             <section className="content_section"></section>
