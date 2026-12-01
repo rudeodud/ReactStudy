@@ -1,5 +1,6 @@
 import "./Editor.css";
 import EmotionItem from "./EmotionItem";
+import Button from "./Button";
 
 const EmotionList  = [
     {
@@ -25,7 +26,7 @@ const EmotionList  = [
 ]
 
 const Editor = ()=>{
-    const emotionId = 1;
+    const emotionId = 2;
 
     return(
         <div className="Editor">
@@ -43,8 +44,14 @@ const Editor = ()=>{
                         isSelected={item.emotionId === emotionId} />))}
                 </div>
             </section>
-            <section className="content_section"></section>
-            <section className="button_section"></section>
+            <section className="content_section">
+                <h4>오늘의 일기</h4>
+                <textarea placeholder="오늘은 어땠나요?"/>
+            </section>
+            <section className="button_section">
+                <Button text={"취소하기"}  />
+                <Button text={"작성완료"} type={"POSITIVE"}/> 
+            </section>
         </div>
     );
 };
