@@ -1,6 +1,7 @@
 import "./Editor.css";
 import EmotionItem from "./EmotionItem";
 import Button from "./Button";
+import { useState } from "react";
 
 const EmotionList  = [
     {
@@ -25,14 +26,32 @@ const EmotionList  = [
     },
 ]
 
+const getStringDate = ()=>{
+    let year = targetDate.gtFullYear();
+    let month = tartgetDate.getMonth() + 1;
+    let date = targetDate.getDate();
+
+    if(month < 1){
+        month = `0${month}`;
+    }
+    if (date < 10){
+        date = `0${date}`;
+    }
+}
+
 const Editor = ()=>{
+    const [input, setInput] = useState({
+        createdDate: new Date(),
+        emotionId: 3,
+        content: "",
+    });
     const emotionId = 2;
 
     return(
         <div className="Editor">
             <section className="data_section">
                 <h4>오늘의 날짜</h4>
-                <input type="date" />
+                <input value={input.createdDate} type="date" />
             </section>
             <section className="emotion_section">
                 <h4>오늘의 감정</h4>
