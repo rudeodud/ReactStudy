@@ -26,9 +26,9 @@ const EmotionList  = [
     },
 ]
 
-const getStringDate = ()=>{
-    let year = targetDate.gtFullYear();
-    let month = tartgetDate.getMonth() + 1;
+const getStringDate = (targetDate)=>{
+    let year = targetDate.getFullYear();
+    let month = targetDate.getMonth() + 1;
     let date = targetDate.getDate();
 
     if(month < 1){
@@ -37,39 +37,81 @@ const getStringDate = ()=>{
     if (date < 10){
         date = `0${date}`;
     }
+
+    return `${year}-${month}-${date}`
 }
 
-const Editor = ()=>{
+const Editor = ({onSubmit})=>{
     const [input, setInput] = useState({
         createdDate: new Date(),
         emotionId: 3,
         content: "",
     });
-    const emotionId = 2;
+
+    const onChangeInput = (e)=>{
+        console.log(e.target.name)
+        console.log(e.target.value)
+
+        let name = e.target.name;
+        let value = e.target.value;
+
+        if (name === 'createdDate'){
+            value = new Date(value);
+        }
+
+        setInput({
+            ...input,
+            [name] : value,
+        });
+    };
+
+    const onClickSubmitButton = () => {
+        onSubmit(input)
+    }
 
     return(
         <div className="Editor">
             <section className="data_section">
                 <h4>오늘의 날짜</h4>
-                <input value={input.createdDate} type="date" />
+                <input 
+                    name="createDate"
+                    onChange={onChangeInput}
+                    value={getStringDate(input.createdDate)}
+                    type="date"
+                />
             </section>
             <section className="emotion_section">
                 <h4>오늘의 감정</h4>
                 <div className="emotion_list_wrapper">
                     {EmotionList.map((item)=>(
                         <EmotionItem 
+                        onClick={()=>
+                            onChangeInput({
+                                target: {
+                                    name: "emotionId",
+                                    value: item.emotionId,
+                                },
+                            })
+                        }
                           key={item.emotionId} 
                           {...item}
-                        isSelected={item.emotionId === emotionId} />))}
+                        isSelected={item.emotionId === input.emotionId} />))}
                 </div>
             </section>
             <section className="content_section">
                 <h4>오늘의 일기</h4>
-                <textarea placeholder="오늘은 어땠나요?"/>
+                <textarea
+                name="content"
+                value={input.content}
+                onChange={onChangeInput}
+                placeholder="오늘은 어땠나요?"/>
             </section>
             <section className="button_section">
                 <Button text={"취소하기"}  />
-                <Button text={"작성완료"} type={"POSITIVE"}/> 
+                <Button
+                 onClick={onClickSubmitButton}
+                 ext={"작성완료"}
+                 type={"POSITIVE"}/> 
             </section>
         </div>
     );
