@@ -1,5 +1,5 @@
 import "./App.css";
-import { useReducer, useRef, createContext } from "react";
+import { useEffect, useReducer, useRef, createContext } from "react";
 import { Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import Diary from "./pages/Diary";
@@ -62,9 +62,32 @@ function reducer(state, action) {
 export const DiaryStateContext = createContext();
 export const DiaryDispatchContext = createContext();
 
+const DIARY_STORAGE_KEY = "diary";
+
+const getInitialData = () => {
+  const storedData = localStorage.getItem(DIARY_STORAGE_KEY);
+
+  if (!storedData) {
+    return mockData;
+  }
+
+  try {
+    const parsedData = JSON.parse(storedData);
+    return Array.isArray(parsedData) ? parsedData : mockData;
+  } catch {
+    return mockData;
+  }
+};
+
 function App() {
-  const [data, dispatch] = useReducer(reducer, mockData);
-  const idRef = useRef(6);
+  const [data, dispatch] = useReducer(reducer, null, getInitialData);
+  const idRef = useRef(
+    data.reduce((maxId, item) => Math.max(maxId, Number(item.id) || 0), 0) + 1
+  );
+
+  useEffect(() => {
+    localStorage.setItem(DIARY_STORAGE_KEY, JSON.stringify(data));
+  }, [data]);
 
   // 새로운 일기 추가
   const onCreate = (createdDate, emotionId, content) => {

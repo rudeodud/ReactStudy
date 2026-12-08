@@ -42,7 +42,7 @@ const Edit = () => {
       leftChild={<Button onClick={() => nav(-1)} text={"< 뒤로 가기"}/>}
       rightChild={<Button onClick={onClickDelete} text={"삭제하기"} type={"NEGATIVE"} />}
       />
-      <Editor />
+      <Editor initData={currentDiaryItem}/>
     </div>
   );
 };
