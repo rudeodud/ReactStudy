@@ -2,6 +2,7 @@ import "./Editor.css";
 import EmotionItem from "./EmotionItem";
 import Button from "./Button";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 const EmotionList  = [
     {
@@ -31,7 +32,7 @@ const getStringDate = (targetDate)=>{
     let month = targetDate.getMonth() + 1;
     let date = targetDate.getDate();
 
-    if(month < 1){
+    if(month < 10){
         month = `0${month}`;
     }
     if (date < 10){
@@ -42,6 +43,8 @@ const getStringDate = (targetDate)=>{
 }
 
 const Editor = ({onSubmit})=>{
+    const nav = useNavigate();
+
     const [input, setInput] = useState({
         createdDate: new Date(),
         emotionId: 3,
@@ -74,7 +77,7 @@ const Editor = ({onSubmit})=>{
             <section className="data_section">
                 <h4>오늘의 날짜</h4>
                 <input 
-                    name="createDate"
+                    name="createdDate"
                     onChange={onChangeInput}
                     value={getStringDate(input.createdDate)}
                     type="date"
@@ -107,10 +110,10 @@ const Editor = ({onSubmit})=>{
                 placeholder="오늘은 어땠나요?"/>
             </section>
             <section className="button_section">
-                <Button text={"취소하기"}  />
+                <Button onClick={() => nav(-1)} text={"취소하기"} />
                 <Button
                  onClick={onClickSubmitButton}
-                 ext={"작성완료"}
+                 text={"작성완료"}
                  type={"POSITIVE"}/> 
             </section>
         </div>
